@@ -38,31 +38,31 @@ def take_order(menu):
             qty = int(input(f"Enter quantity for {item}: "))
             order[item] = qty
         else:
-            print("❌ Item not found!")
+            print("Item not found!")
     
     return order
 
 # Bill Calculation
 def generate_bill(order, menu):
-    print("\n------ BILL RECEIPT ------")
+    print("\n BILL RECEIPT ")
     total = 0
     for item, qty in order.items():
         price = menu[item] * qty
         total += price
-        print(f"{item.capitalize()} x {qty} = ₹{price}")
+        print(f"{item.capitalize()} x {qty} = {price}")
     
     gst = total * 0.05
     final_amount = total + gst
     
-    print("---------------------------")
-    print(f"Subtotal: ₹{total}")
-    print(f"GST (5%): ₹{gst:.2f}")
-    print(f"Total: ₹{final_amount:.2f}")
-    print("---------------------------")
+    print("--")
+    print(f"Subtotal: {total}")
+    print(f"GST (5%): {gst:.2f}")
+    print(f"Total: {final_amount:.2f}")
+    print(" ----")
 
     # Save order history
     with open("orders.txt", "a") as file:
-        file.write(f"{datetime.datetime.now()} | {order} | Total = ₹{final_amount:.2f}\n")
+        file.write(f"{datetime.datetime.now()} | {order} | Total = {final_amount:.2f}\n")
 
     print("✔ Order saved!\n")
 
@@ -71,11 +71,11 @@ def admin_panel(menu):
     password = input("Enter Admin Password: ")
     
     if password != "admin123":
-        print("❌ Wrong password!")
+        print(" Wrong password!")
         return
 
     while True:
-        print("\n------- ADMIN PANEL -------")
+        print("\n- ADMIN PANEL ")
         print("1. Add Item")
         print("2. Remove Item")
         print("3. Update Price")
@@ -88,16 +88,16 @@ def admin_panel(menu):
             price = int(input("Enter price: "))
             menu[item] = price
             save_menu(menu)
-            print("✔ Item added!")
+            print(" Item added!")
 
         elif choice == "2":
             item = input("Enter item to remove: ").lower()
             if item in menu:
                 del menu[item]
                 save_menu(menu)
-                print("✔ Item deleted!")
+                print("Item deleted!")
             else:
-                print("❌ Item not found!")
+                print(" Item not found!")
 
         elif choice == "3":
             item = input("Enter item to update: ").lower()
@@ -105,9 +105,9 @@ def admin_panel(menu):
                 price = int(input("Enter new price: "))
                 menu[item] = price
                 save_menu(menu)
-                print("✔ Price updated!")
+                print(" Price updated!")
             else:
-                print("❌ Item not found!")
+                print(" Item not found!")
 
         elif choice == "4":
             show_menu(menu)
@@ -115,7 +115,7 @@ def admin_panel(menu):
         elif choice == "5":
             break
         else:
-            print("❌ Invalid Input!")
+            print(" Invalid Input!")
 
 # Main Program
 def main():
@@ -139,10 +139,10 @@ def main():
         elif choice == "3":
             admin_panel(menu)
         elif choice == "4":
-            print("Thank you! Visit again 😊")
+            print("Thank you! Visit again ")
             break
         else:
-            print("❌ Invalid choice!")
+            print("Invalid choice!")
 
 main()
 
